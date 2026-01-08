@@ -1,0 +1,16 @@
+---
+- name: Install Nginx on web servers
+  hosts: web
+  become: yes
+
+  tasks:
+    - name: Update apt cashe and install nginx
+      apt:
+        name: nginx
+        state: present
+        update_cache: yes
+
+    - name: Start nginx service
+      service:
+        name: nginx
+        state: started

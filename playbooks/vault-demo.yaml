@@ -1,0 +1,15 @@
+---
+- name: Vault demo playbook
+  hosts: web
+  become: yes
+
+  tasks:
+    - name: Show app info
+      debug:
+        msg: "App {{ app_name }} uses DB user {{ db_user }}"
+
+    - name: Show secret values
+      debug:
+        msg:
+          - "DB Password: {{ db_password }}"
+          - "API Token: {{ api_token }}"

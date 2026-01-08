@@ -1,0 +1,23 @@
+---
+
+- name: Install git using condition on memory
+  hosts: web
+  become: yes
+  gather_facts: yes
+  
+  vars:
+    min_memory_mb: 1500
+  tasks:
+    - name: Install git
+      apt:
+        name: git
+        state: present
+        update_cache: yes
+      when: ansible_memtotal_mb > min_memory_mb
+
+    - name: Show memory Info
+      debug:
+        msg: "Memory {{ ansible_memtotal_mb }} MB is less than required"
+      when: ansible_memtotal_mb <= min_memory_mb
+
+

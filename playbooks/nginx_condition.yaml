@@ -1,0 +1,16 @@
+---
+
+- name: Install nginx only on ubuntu
+  hosts: web
+  become: yes
+
+  vars:
+    web_package: nginx
+
+  tasks:
+    - name: installing nginx on debian-based system
+      apt:
+        name: "{{ web_package }}"
+        state: present
+        update_cache: yes
+      when: ansible_os_family == "Debian"

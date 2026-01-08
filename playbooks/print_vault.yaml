@@ -1,0 +1,4 @@
+- name: Use vault secrets
+  debug:
+    msg: "DB user is {{ db_user }}"
+

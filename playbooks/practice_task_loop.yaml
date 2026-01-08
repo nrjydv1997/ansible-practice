@@ -1,0 +1,37 @@
+---
+
+- name: Install nginx,vim,htop,tree
+  hosts: web
+  become: yes
+
+  tasks:
+    - block:
+        - name: Install 
+          apt: 
+            name: "{{ item }}"
+            state: present
+            update_cache: yes
+
+          loop:
+            - nginx
+            - git
+            - curl
+            - wget
+            - httpdddd
+        - name: Start nginx
+          service:
+            name: nginx
+            state: started
+        - name: Start httpdddd
+          service:
+            name: httpdddd
+            state: started
+          ignore_errors: yes
+      rescue:
+        - name: Rescue block called
+          debug:
+            msg: "Something bad in installing block"
+      always:
+        - name: Always block called
+          debug:
+            msg: "This is always block"

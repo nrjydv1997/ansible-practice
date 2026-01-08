@@ -1,0 +1,13 @@
+---
+
+- name: Print Hostname and total memory
+  hosts: web
+
+  tasks:
+    - name: Print Hostname
+      debug:
+        msg: "Hostname is {{ ansible_hostname }}"
+
+    - name: Print Total Memory
+      debug:
+        msg: "Total Memory are {{ ansible_memtotal_mb }}"

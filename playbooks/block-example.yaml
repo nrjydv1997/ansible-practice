@@ -1,0 +1,29 @@
+---
+- name: Block Demo
+  hosts: web
+  become: yes
+
+  tasks:
+    - block:
+        - name: Install nginx
+          apt:
+            name: nginx
+            state: present
+            update_cache: yes
+          ignore_errors: yes
+
+        - name: Start nginx
+          service:
+            name: nginx
+            state: started
+
+      rescue:
+        - name: Print the error
+          debug:
+            msg: "Something failed in nginx block"
+
+      always:
+        - name: Always run this task
+          debug:
+            msg: "Block completed"
+

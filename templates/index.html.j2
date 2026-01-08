@@ -1,0 +1,8 @@
+<html>
+  <body>
+    <h1>Welcome from {{ ansible_hostname }}</h1>
+    <p>Total Memory: {{ ansible_memtotal_mb }} MB</p>
+    <p>IP Address: {{ ansible_default_ipv4.address }}</p>
+  </body>
+</html>
+

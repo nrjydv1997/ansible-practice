@@ -1,0 +1,8 @@
+---
+
+- name: Deploy nginx using role
+  hosts: web
+  become: yes
+
+  roles:
+    - nginx

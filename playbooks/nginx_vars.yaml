@@ -1,0 +1,21 @@
+---
+
+- name: Install web servers using variables
+  hosts: web
+  become: yes
+
+  vars:
+    web_package: nginx
+
+  tasks:
+    - name: Install web package
+      apt:
+        name: "{{ web_package }}"
+        state: present
+        update_cache: yes
+
+    - name: Start web service
+      service:
+        name: "{{ web_package }}"
+        state: started
+
