@@ -1,0 +1,17 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+
+# Ansible
+*.retry
+.vault_pass
+group_vars/**/vault.yml
+
+# AWS / Secrets
+.aws/
+*.pem
+
+# OS
+.DS_Store
+
